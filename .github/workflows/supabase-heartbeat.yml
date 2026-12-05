@@ -2,7 +2,7 @@ name: Supabase External Heartbeat
 
 on:
   schedule:
-    - cron: '0 0 */5 * *'
+    - cron: '0 0 * * *'   # todo dia, à meia-noite UTC
   workflow_dispatch:
 
 jobs:
@@ -17,4 +17,7 @@ jobs:
           -H "apikey: $SUPABASE_TOKEN" \
           -H "Authorization: Bearer $SUPABASE_TOKEN" \
           -H "Content-Type: application/json" \
+          --retry 3 \
+          --retry-delay 5 \
+          --retry-connrefused \
           -d '{}'
